@@ -15,7 +15,7 @@ description: 从 PDF 讲义/教材/试卷生成 3 种风格的课堂笔记图片
 | cornell | 康奈尔笔记 | 活页本风格，左线索词右内容，底部总结 | 复习回顾 |
 | knowledge | 知识点笔记 | 绿渐变背景，2x2 彩色卡片网格 | 概念卡片记忆 |
 
-## 工作流程（5 步）
+## 工作流程（6 步）
 
 ### 第 1 步：提取 PDF 文本
 
@@ -72,6 +72,28 @@ python3 <skill_dir>/scripts/render_notes.py <html_path> <output_png> --width 108
 - 公式较多时增加 `--wait 2500`
 - 渲染完成后通过 `present_files` 交付图片
 
+### 第 6 步：生成家长课程反馈 txt（固定附带）
+
+每讲除笔记图片外，**必须**再生成一份纯文本家长反馈，一并打包进 zip。
+
+- 文件命名：`{进度}_{讲次}课程反馈.txt`（如 `6B_第13讲课程反馈.txt`）
+- 固定格式（不得增删行）：
+  ```
+  各位家长大家好😊下面进行第X讲课程反馈
+  本节课学习【XXX】
+  📌核心内容：
+
+  1. ……
+  2. ……
+  3. ……
+  4. ……
+
+  ⚠️易错提醒：……
+  ```
+- 核心内容固定 **4 条**，各 20～40 字，取自本讲核心知识点，按讲课顺序排列
+- 纯文本，不加 `**` `#` `-` 等 Markdown 标记，方便直接粘进家长群
+- 详细写法与生成代码见 `references/feedback-template.md`
+
 ## 资源索引
 
 | 文件 | 用途 | 何时读取 |
@@ -80,6 +102,7 @@ python3 <skill_dir>/scripts/render_notes.py <html_path> <output_png> --width 108
 | `references/data-types.md` | 统一 NoteData 数据结构 + 3 种模板类型 + 选择策略 | 第 2、3 步 |
 | `references/design-system.md` | 配色/字体/3 种模板主题色/通用组件/英文斜体规范 | 第 4 步生成 HTML 时 |
 | `references/templates.md` | 3 种模板的 HTML/CSS/JS 完整规范 + 通用渲染脚本 | 第 4 步生成 HTML 时 |
+| `references/feedback-template.md` | 家长课程反馈 txt 的固定格式、命名与写法 | 第 6 步生成反馈文案前 |
 | `scripts/extract_pdf.py` | PDF 文本提取 | 第 1 步 |
 | `scripts/render_notes.py` | HTML → PNG 截图 | 第 5 步 |
 
@@ -95,3 +118,4 @@ python3 <skill_dir>/scripts/render_notes.py <html_path> <output_png> --width 108
 8. **加粗格式校验**：`**关键词**` 必须包裹实际文字，禁止出现 `****`（四个星号）或 `**` 后无内容
 9. **points 不加编号前缀**：points 数组中不要再加 "1." "2." 等编号前缀（前端会按渲染顺序自动加）
 10. **层级结构**：sections 使用 level 1/2/3 + children 嵌套，cues 仅在 level 1 节点使用（康奈尔左侧线索栏）
+11. **交付必须含反馈 txt**：每讲打包 zip 时，图片 + `{进度}_{讲次}课程反馈.txt` 缺一不可，格式见第 6 步
