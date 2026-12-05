@@ -89,8 +89,11 @@ python3 <skill_dir>/scripts/render_notes.py <html_path> <output_png> --width 108
   4. ……
 
   ⚠️易错提醒：……
+
+  本周作业：第X讲加油站，讲义上XX页到XX页
   ```
 - 核心内容固定 **4 条**，各 20～40 字，取自本讲核心知识点，按讲课顺序排列
+- 最后固定一行作业：`本周作业：第X讲加油站，讲义上XX页到XX页`，页码须从讲义逐页核对，不得估算；板块实际叫「作业」「巩固落实」时按实际名称写
 - 纯文本，不加 `**` `#` `-` 等 Markdown 标记，方便直接粘进家长群
 - 详细写法与生成代码见 `references/feedback-template.md`
 
@@ -119,3 +122,4 @@ python3 <skill_dir>/scripts/render_notes.py <html_path> <output_png> --width 108
 9. **points 不加编号前缀**：points 数组中不要再加 "1." "2." 等编号前缀（前端会按渲染顺序自动加）
 10. **层级结构**：sections 使用 level 1/2/3 + children 嵌套，cues 仅在 level 1 节点使用（康奈尔左侧线索栏）
 11. **交付必须含反馈 txt**：每讲打包 zip 时，图片 + `{进度}_{讲次}课程反馈.txt` 缺一不可，格式见第 6 步
+12. **作业行页码必须查讲义**：反馈 txt 的作业页范围要按讲逐页核对印刷页码，不得套用上一讲或估算
